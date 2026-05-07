@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Jurivox – Gestão Tributária e Crescimento Inteligente</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0f1c;
+      color: #f0ede8;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 20%, rgba(201,168,76,0.08) 0%, #0a0f1c 90%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(10,15,28,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .logo img {
+      height: 50px;
+      width: auto;
+      display: block;
+    }
+    .nav-cta {
+      background: transparent;
+      border: 1px solid #c9a84c;
+      color: #c9a84c;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .nav-cta:hover {
+      background: #c9a84c;
+      color: #0a0f1c;
+    }
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 7rem 2rem 4rem;
+    }
+    .hero-content {
+      max-width: 620px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      color: #c9a84c;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      margin-bottom: 1.5rem;
+    }
+    .badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: #c9a84c;
+      border-radius: 50%;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 500;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    h1 em {
+      font-style: normal;
+      color: #c9a84c;
+    }
+    .hero-sub {
+      font-size: 1rem;
+      color: #8e9aaf;
+      max-width: 480px;
+      margin-bottom: 2rem;
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .form-row input {
+      flex: 1;
+      min-width: 180px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 40px;
+      padding: 0.8rem 1.2rem;
+      font-size: 0.9rem;
+      color: #f0ede8;
+      outline: none;
+    }
+    .form-row input:focus {
+      border-color: #c9a84c;
+    }
+    .btn-main {
+      background: #c9a84c;
+      color: #0a0f1c;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-main:hover {
+      background: #dbbc6e;
+      transform: translateY(-2px);
+    }
+    .form-note {
+      font-size: 0.75rem;
+      color: #8e9aaf;
+      margin-top: 0.8rem;
+    }
+    .form-success {
+      display: none;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid #c9a84c;
+      border-radius: 12px;
+      padding: 0.8rem;
+      margin-top: 1rem;
+      color: #c9a84c;
+      font-size: 0.85rem;
+    }
+    .section-tag {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #c9a84c;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 500;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .card {
+      background: rgba(17,26,44,0.6);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 20px;
+      padding: 1.8rem;
+      transition: 0.2s;
+      text-align: center;
+    }
+    .card:hover {
+      border-color: #c9a84c;
+      transform: translateY(-5px);
+    }
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+    .card-text {
+      font-size: 0.9rem;
+      color: #8e9aaf;
+    }
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.8rem;
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .plan-box {
+      background: rgba(17,26,44,0.6);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 24px;
+      padding: 2rem 1.5rem;
+    }
+    .plan-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+    }
+    .plan-price {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #c9a84c;
+      margin: 0.5rem 0 1rem;
+    }
+    .plan-price small {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #8e9aaf;
+    }
+    .plan-list {
+      list-style: none;
+      margin: 1.5rem 0;
+    }
+    .plan-list li {
+      font-size: 0.85rem;
+      padding: 0.4rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .plan-list li::before {
+      content: "✓";
+      color: #c9a84c;
+      font-weight: bold;
+    }
+    .btn-plan {
+      display: block;
+      text-align: center;
+      background: transparent;
+      border: 1px solid #c9a84c;
+      color: #c9a84c;
+      padding: 0.7rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+      margin-top: 1rem;
+    }
+    .btn-plan:hover {
+      background: #c9a84c;
+      color: #0a0f1c;
+    }
+    .btn-plan-solid {
+      background: #c9a84c;
+      color: #0a0f1c;
+    }
+    .btn-plan-solid:hover {
+      background: #dbbc6e;
+    }
+    .growth-strip {
+      background: rgba(201,168,76,0.1);
+      border-top: 1px solid rgba(201,168,76,0.3);
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      padding: 2rem 1rem;
+      margin: 1rem 0;
+      text-align: center;
+    }
+    .quiz-area, .indication-area, .guides-area {
+      background: rgba(17,26,44,0.6);
+      border-radius: 24px;
+      padding: 1.5rem;
+      margin: 2rem auto;
+      max-width: 700px;
+      border: 1px solid rgba(201,168,76,0.3);
+    }
+    .quiz-question {
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .quiz-option {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 40px;
+      padding: 0.5rem 1rem;
+      margin: 0.5rem 0;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .quiz-option:hover {
+      background: rgba(201,168,76,0.2);
+      border-color: #c9a84c;
+    }
+    .coins-count {
+      display: inline-block;
+      background: #c9a84c;
+      color: #0a0f1c;
+      border-radius: 40px;
+      padding: 0.2rem 0.8rem;
+      font-weight: bold;
+      margin-left: 0.5rem;
+    }
+    .guide-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 1rem 0;
+    }
+    .guide-price {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #c9a84c;
+    }
+    .guide-old-price {
+      text-decoration: line-through;
+      font-size: 0.9rem;
+      color: #8e9aaf;
+      margin-left: 0.5rem;
+    }
+    .referral-code {
+      background: #0a0f1c;
+      padding: 0.5rem;
+      border-radius: 12px;
+      font-family: monospace;
+      font-size: 1.2rem;
+      text-align: center;
+      letter-spacing: 2px;
+      margin: 1rem 0;
+    }
+    .chat-section {
+      max-width: 800px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+    .chat-box {
+      background: rgba(17,26,44,0.7);
+      border-radius: 24px;
+      padding: 1.5rem;
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+    #chatMessages {
+      height: 280px;
+      overflow-y: auto;
+      background: rgba(0,0,0,0.2);
+      border-radius: 16px;
+      padding: 0.8rem;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .chat-input-area {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+    .chat-input-area input {
+      flex: 1;
+      padding: 0.8rem;
+      border-radius: 40px;
+      border: none;
+      background: rgba(255,255,255,0.1);
+      color: #f0ede8;
+    }
+    .chat-input-area button {
+      background: #c9a84c;
+      border: none;
+      padding: 0 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .suggestions button {
+      background: transparent;
+      border: 1px solid rgba(201,168,76,0.3);
+      color: #c9a84c;
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(201,168,76,0.2);
+      font-size: 0.75rem;
+      color: #8e9aaf;
+    }
+    .legal-note {
+      font-size: 0.7rem;
+      margin-top: 0.5rem;
+      opacity: 0.6;
+    }
+    @media (max-width: 700px) {
+      nav { padding: 0.8rem 1rem; }
+      .hero { padding-top: 6rem; text-align: center; }
+      .hero-content { margin: 0 auto; }
+      .form-row { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <img src="31693.png" alt="Jurivox Logo">
+  </div>
+  <a href="#planos" class="nav-cta">Planos</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="badge">Reforma Tributária 2026-2033</div>
+    <h1>Controle mensal, <em>sem surpresas</em> – e ainda ganhe moedas, descontos e indicações.</h1>
+    <p class="hero-sub">A Receita quer que você aceite o pré-preenchido. O Jurivox te mostra o que você realmente paga – e como reduzir legalmente.</p>
+    <div class="form-wrap" id="form-lead">
+      <div class="form-row">
+        <input type="text" id="nome" placeholder="Seu nome">
+        <input type="tel" id="whatsapp" placeholder="WhatsApp (DDD + número)">
+        <button class="btn-main" onclick="enviarLead()">Quero simular →</button>
+      </div>
+      <p class="form-note">Grátis. Receba uma simulação personalizada por WhatsApp.</p>
+      <div class="form-success" id="successMsg">✓ Cadastro enviado! Em breve você receberá a simulação.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATAFORMA DE INDICAÇÃO (NUBANK STYLE) -->
+<div class="growth-strip">
+  <div style="max-width: 1000px; margin:0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+    <div><strong>🔗 Indique e ganhe</strong><br>1 mês grátis para você, 50% off para o amigo</div>
+    <div><strong>📅 Plano anual</strong><br>10% de desconto pagamento à vista</div>
+    <div><strong>🔄 Mesmo consultor</strong><br>WhatsApp, e-mail, app – tudo integrado</div>
+  </div>
+</div>
+
+<!-- QUIZ DIÁRIO (SHOPEE – GAMIFICAÇÃO) -->
+<div class="quiz-area" id="quizSection">
+  <h3 style="color:#c9a84c; text-align:center;">🎯 Quiz Diário – Deduções que a Receita não fala</h3>
+  <div id="quizContainer">
+    <div class="quiz-question" id="quizQuestion">Carregando pergunta...</div>
+    <div id="quizOptions"></div>
+    <div>Moedas acumuladas: <span id="coinCount" class="coins-count">0</span> <span style="font-size:0.8rem;">(cada 10 moedas = R$1 de desconto)</span></div>
+    <button id="resetQuizBtn" class="btn-plan" style="margin-top:0.5rem; width:auto; display:inline-block;">Resetar moedas (teste)</button>
+  </div>
+</div>
+
+<!-- SEÇÃO GUIAS RÁPIDOS (CHILLI BEANS: ANCORAGEM) -->
+<div class="guides-area">
+  <h3 style="color:#c9a84c; text-align:center;">📘 Guias Rápidos – Novo a cada 15 dias</h3>
+  <div id="guidesList">
+    <div class="guide-item">
+      <div><strong>Guia de Deduções para MEI</strong></div>
+      <div><span class="guide-price">R$ 27</span> <span class="guide-old-price">R$ 97</span> <button class="btn-plan" style="width:auto; padding:0.3rem 1rem; margin-top:0;" onclick="alert('Pré-venda liberada! Link de pagamento enviado no WhatsApp.')">Comprar</button></div>
+    </div>
+    <div class="guide-item">
+      <div><strong>Guia de Deduções para Produtor Rural</strong></div>
+      <div><span class="guide-price">R$ 27</span> <span class="guide-old-price">R$ 97</span> <button class="btn-plan" style="width:auto; padding:0.3rem 1rem; margin-top:0;" onclick="alert('Pré-venda liberada! Link de pagamento enviado no WhatsApp.')">Comprar</button></div>
+    </div>
+    <div class="guide-item">
+      <div><strong>Guia de Deduções para Criadores de Conteúdo</strong></div>
+      <div><span class="guide-price">R$ 27</span> <span class="guide-old-price">R$ 97</span> <button class="btn-plan" style="width:auto; padding:0.3rem 1rem; margin-top:0;" onclick="alert('Pré-venda liberada! Link de pagamento enviado no WhatsApp.')">Comprar</button></div>
+    </div>
+  </div>
+  <p style="font-size:0.7rem; text-align:center; margin-top:1rem;">Próximo guia: "Deduções para Caminhoneiros" (25/05/2026)</p>
+</div>
+
+<!-- SEÇÃO DE INDICAÇÃO (CÓDIGO PESSOAL) -->
+<div class="indication-area" id="indicationArea">
+  <h3 style="color:#c9a84c; text-align:center;">🔗 Programa Indique e Ganhe</h3>
+  <p style="text-align:center;">Seu código personalizado (copie e compartilhe):</p>
+  <div class="referral-code" id="referralCodeDisplay">CARREGANDO...</div>
+  <p style="font-size:0.8rem;">• Quem indica: ganha 1 mês de assinatura grátis<br>• Quem é indicado: 50% de desconto no primeiro mês</p>
+  <button class="btn-plan" style="width:auto; margin:0 auto; display:block;" onclick="copyReferralCode()">Copiar código</button>
+</div>
+
+<!-- PLANOS (COM OFERTA ANUAL) -->
+<section id="planos">
+  <div class="section-tag">Planos</div>
+  <h2 class="section-title">Comece grátis. Escolha o plano certo</h2>
+  <div class="plans-grid">
+    <div class="plan-box">
+      <div class="plan-name">Gratuito</div>
+      <div class="plan-price">R$ 0 <small>/mês</small></div>
+      <ul class="plan-list">
+        <li>4 perguntas/mês para IA</li>
+        <li>Simulador básico da reforma</li>
+        <li>Alertas semanais</li>
+        <li>1 modelo de contrato/mês</li>
+      </ul>
+      <button class="btn-plan" onclick="document.getElementById('form-lead').scrollIntoView({behavior:'smooth'})">Começar grátis</button>
+    </div>
+    <div class="plan-box">
+      <div class="plan-name">MEI / Autônomo</div>
+      <div class="plan-price">R$ 29,90 <small>/mês</small><br><span style="font-size:0.8rem;">R$ 322,92/ano (10% off)</span></div>
+      <ul class="plan-list">
+        <li>150 perguntas/mês</li>
+        <li>Alertas diários de prazos</li>
+        <li>Análise de desenquadramento</li>
+        <li>Orientação sobre limite</li>
+      </ul>
+      <a href="https://wa.me/5541998841935?text=Quero%20Jurivox%20MEI%20anual" class="btn-plan btn-plan-solid">Assinar Mensal</a>
+      <a href="https://wa.me/5541998841935?text=Quero%20Jurivox%20MEI%20anual%20com%2010%%20desconto" class="btn-plan" style="margin-top:0.5rem;">Plano Anual (10% off)</a>
+    </div>
+    <div class="plan-box">
+      <div class="plan-name">Pro (Rural/Empresarial)</div>
+      <div class="plan-price">R$ 79,90 <small>/mês</small><br><span style="font-size:0.8rem;">R$ 862,92/ano (10% off)</span></div>
+      <ul class="plan-list">
+        <li>Perguntas ilimitadas</li>
+        <li>Relatório de economia tributária</li>
+        <li>Alertas de malha fina</li>
+        <li>Consultoria mensal (15 min)</li>
+      </ul>
+      <a href="https://wa.me/5541998841935?text=Quero%20Jurivox%20Pro" class="btn-plan btn-plan-solid">Assinar Mensal</a>
+      <a href="https://wa.me/5541998841935?text=Quero%20Jurivox%20Pro%20anual%20com%2010%%20desconto" class="btn-plan" style="margin-top:0.5rem;">Plano Anual (10% off)</a>
+    </div>
+  </div>
+</section>
+
+<!-- ASSISTENTE IA (OMNICHANNEL) -->
+<section class="chat-section">
+  <div class="section-tag">Assistente Jurivox IA (mesmo consultor em todos os canais)</div>
+  <h2 class="section-title" style="text-align:center">Tire dúvidas fiscais, rurais ou empresariais – WhatsApp, e-mail ou aqui</h2>
+  <div class="chat-box">
+    <div id="chatMessages">
+      <p><strong>Jurivox IA:</strong> Olá! Sou o mesmo consultor do WhatsApp, e-mail e app. Pergunte sobre reforma tributária, deduções, caminhonete, livro caixa ou abertura no Paraguai.</p>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chatInput" placeholder="Digite sua pergunta...">
+      <button onclick="sendChatMessage()">Enviar</button>
+    </div>
+    <div class="suggestions">
+      <button onclick="quickChat('Como deduzir insumos na atividade rural?')">🌾 Deduzir insumos</button>
+      <button onclick="quickChat('Como declarar a caminhonete?')">🚜 Caminhonete</button>
+      <button onclick="quickChat('MEI: limite de faturamento 2026')">💰 Limite MEI</button>
+      <button onclick="quickChat('Simular impacto da reforma no meu negócio')">📊 Reforma tributária</button>
+      <button onclick="quickChat('Vale a pena abrir empresa no Paraguai?')">🇵🇾 Paraguai</button>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS E OUTRAS SEÇÕES (RESUMIDO) -->
+<div class="cards" style="margin-top:0;">
+  <div class="card"><div class="card-icon">🌾</div><div class="card-title">Produtor Rural</div><div class="card-text">Livro-caixa digital, insumos, máquinas, depreciação, perdas. Apuração mensal do carnê-leão.</div></div>
+  <div class="card"><div class="card-icon">🏪</div><div class="card-title">MEI / Autônomo</div><div class="card-text">Alertas do DAS, limite de faturamento, emissão de notas, deduções simples. Cresça sem sustos.</div></div>
+  <div class="card"><div class="card-icon">🏢</div><div class="card-title">Empresarial</div><div class="card-text">Planejamento tributário, regime ideal (Simples, Lucro Presumido), recuperação de créditos, holding.</div></div>
+  <div class="card"><div class="card-icon">🌎</div><div class="card-title">Internacionalização</div><div class="card-text">Abertura no Paraguai, regime de maquila, comparativo fiscal e logístico.</div></div>
+</div>
+
+<footer>
+  <strong>Jurivox</strong> — Gestão tributária e crescimento inteligente.<br>
+  Curitiba, PR · <a href="mailto:contato@jurivox.com.br" style="color:#c9a84c; text-decoration:none">contato@jurivox.com.br</a> · WhatsApp (41) 99884-1935
+  <div class="legal-note">As informações têm caráter educativo. Para decisões formais, consulte seu contador ou advogado.</div>
+</footer>
+
+<script>
+  // ========================
+  // 1. LEAD CAPTURE
+  // ========================
+  function enviarLead() {
+    const nome = document.getElementById('nome').value.trim();
+    const zap = document.getElementById('whatsapp').value.trim();
+    if (!nome || !zap) { alert('Preencha nome e WhatsApp.'); return; }
+    document.getElementById('successMsg').style.display = 'block';
+    const msg = encodeURIComponent(`Lead Jurivox - Simulação da Reforma\nNome: ${nome}\nWhatsApp: ${zap}`);
+    window.open(`https://wa.me/5541998841935?text=${msg}`, '_blank');
+    document.getElementById('nome').value = '';
+    document.getElementById('whatsapp').value = '';
+    setTimeout(() => { document.getElementById('successMsg').style.display = 'none'; }, 5000);
+  }
+
+  // ========================
+  // 2. GAMIFICAÇÃO (MOEDAS E QUIZ)
+  // ========================
+  let coins = localStorage.getItem('jurivoxCoins') ? parseInt(localStorage.getItem('jurivoxCoins')) : 0;
+  document.getElementById('coinCount').innerText = coins;
+
+  const quizData = [
+    { question: "Produtor rural pode deduzir o custo de insumos (sementes, adubos)?", options: ["Sim, 100%", "Não, só 50%", "Apenas se for orgânico"], correct: 0, explanation: "Insumos agropecuários são 100% dedutíveis como despesa de custeio." },
+    { question: "Caminhonete de uso misto (fazenda + cidade): qual percentual médio pode ser deduzido?", options: ["10%", "Até 70%", "Nada"], correct: 1, explanation: "Proporcional ao uso rural – até 70% do combustível, manutenção, depreciação." },
+    { question: "MEI que ultrapassar o limite de faturamento (R$81.000) deve:", options: ["Desenquadrar e pagar multa", "Continuar normal", "Pagar apenas a diferença"], correct: 0, explanation: "Precisa desenquadrar. O app ajuda no planejamento." }
+  ];
+  let currentQuiz = 0;
+  let quizCompletedToday = localStorage.getItem('quizCompletedToday') === 'true';
+
+  function loadQuiz() {
+    if (quizCompletedToday) {
+      document.getElementById('quizContainer').innerHTML = '<p style="text-align:center;">✅ Você já respondeu o quiz hoje! Volte amanhã para mais moedas.</p>';
+      return;
+    }
+    const q = quizData[currentQuiz];
+    document.getElementById('quizQuestion').innerText = q.question;
+    let optsHtml = '';
+    q.options.forEach((opt, idx) => {
+      optsHtml += `<div class="quiz-option" onclick="answerQuiz(${idx})">${opt}</div>`;
+    });
+    document.getElementById('quizOptions').innerHTML = optsHtml;
+  }
+
+  window.answerQuiz = function(selected) {
+    if (quizCompletedToday) return;
+    const q = quizData[currentQuiz];
+    if (selected === q.correct) {
+      coins += 5;
+      localStorage.setItem('jurivoxCoins', coins);
+      document.getElementById('coinCount').innerText = coins;
+      alert(`✅ Correto! +5 moedas. ${q.explanation}`);
+    } else {
+      alert(`❌ Incorreto. ${q.explanation}`);
+    }
+    currentQuiz++;
+    if (currentQuiz < quizData.length) {
+      loadQuiz();
+    } else {
+      quizCompletedToday = true;
+      localStorage.setItem('quizCompletedToday', 'true');
+      document.getElementById('quizContainer').innerHTML = '<p style="text-align:center;">🎉 Você completou o quiz de hoje! Volte amanhã para mais moedas e aprender novas deduções.</p>';
+    }
+  };
+
+  document.getElementById('resetQuizBtn')?.addEventListener('click', () => {
+    localStorage.removeItem('quizCompletedToday');
+    location.reload();
+  });
+
+  loadQuiz();
+
+  // ========================
+  // 3. CÓDIGO DE INDICAÇÃO (NUBANK)
+  // ========================
+  let referralCode = localStorage.getItem('jurivoxReferralCode');
+  if (!referralCode) {
+    referralCode = 'JURI' + Math.random().toString(36).substring(2, 8).toUpperCase();
+    localStorage.setItem('jurivoxReferralCode', referralCode);
+  }
+  document.getElementById('referralCodeDisplay').innerText = referralCode;
+
+  window.copyReferralCode = function() {
+    navigator.clipboard.writeText(referralCode);
+    alert('Código copiado! Compartilhe com amigos. Quem indica ganha 1 mês grátis, quem é indicado 50% off.');
+  };
+
+  // ========================
+  // 4. CHAT IA (SIMULAÇÃO)
+  // ========================
+  function sendChatMessage() {
+    const input = document.getElementById('chatInput');
+    const msg = input.value.trim();
+    if (!msg) return;
+    const chatDiv = document.getElementById('chatMessages');
+    chatDiv.innerHTML += `<p><strong>Você:</strong> ${msg}</p>`;
+    input.value = '';
+    setTimeout(() => {
+      let lower = msg.toLowerCase();
+      let resposta = "Resposta Jurivox IA: Para uma análise detalhada, recomendo o plano Pro. Porém, já adianto:";
+      if (lower.includes('insumo') || (lower.includes('deduzir') && lower.includes('rural')))
+        resposta = "✅ Insumos agropecuários (sementes, adubos, defensivos, ração) são 100% dedutíveis como despesa de custeio. Mantenha notas fiscais.";
+      else if (lower.includes('caminhonete'))
+        resposta = "🚜 Uso misto: até 70% do custo (combustível, manutenção, depreciação) pode ser deduzido proporcionalmente ao uso rural. Controle a quilometragem.";
+      else if (lower.includes('limite') && lower.includes('mei'))
+        resposta = "💰 Em 2026, o limite do MEI é R$ 81.000,00. Se ultrapassar, você será desenquadrado. O app avisa quando estiver perto.";
+      else if (lower.includes('reforma'))
+        resposta = "📊 A reforma tributária: CBS (8,8%) + IBS (estimado 17,7%) = alíquota padrão ~26,5%. Simule o impacto no seu negócio no plano Pro.";
+      else if (lower.includes('paraguai'))
+        resposta = "🇵🇾 Paraguai: alíquota IRPJ 10%, regime de maquila 1% sobre valor agregado para exportadores. Oferecemos consultoria completa.";
+      else
+        resposta = "💡 Para uma resposta precisa sobre esse assunto, assine o plano Pro ou envie seu contato no formulário de simulação.";
+      chatDiv.innerHTML += `<p><strong>Jurivox IA:</strong> ${resposta}</p>`;
+      chatDiv.scrollTop = chatDiv.scrollHeight;
+    }, 600);
+  }
+
+  function quickChat(text) {
+    document.getElementById('chatInput').value = text;
+    sendChatMessage();
+  }
+</script>
+</body>
+</html>
